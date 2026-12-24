@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import logo from '../assets/images/AI bystorm logoin blue.png';
 
 interface HeaderProps {
   onRequestReview: () => void;
@@ -36,7 +37,9 @@ export function Header({ onRequestReview }: HeaderProps) {
           href="#top"
           className="font-display text-xl font-semibold tracking-tight text-[#0D1117] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1D4ED8] rounded-sm"
         >
-          Search &amp; Signal
+          <span className="block h-12 w-[72px] overflow-hidden rounded-md bg-black">
+            <img src={logo} alt="AI by Storm" className="h-full w-full object-cover scale-[1.3]" />
+          </span>
         </a>
 
         <nav
