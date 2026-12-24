@@ -23,6 +23,9 @@ export function ContactSection({
   const [notes, setNotes] = useState('');
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState(false);
+  const [company, setCompany] = useState('');
 
   const validate = (): FormErrors => {
     const next: FormErrors = {};
@@ -39,12 +42,26 @@ export function ContactSection({
     return next;
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const nextErrors = validate();
     setErrors(nextErrors);
-    if (Object.keys(nextErrors).length > 0) return;
-    setSubmitted(true);
+    if (Object.keys(nextErrors).length > 0 || sending) return;
+    setSending(true);
+    setSendError(false);
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, website, notes, gaps: selectedGaps, company }),
+      });
+      if (!res.ok) throw new Error('send failed');
+      setSubmitted(true);
+    } catch {
+      setSendError(true);
+    } finally {
+      setSending(false);
+    }
   };
 
   const handleReset = () => {
@@ -106,7 +123,7 @@ export function ContactSection({
                   Request received, {name.trim().split(' ')[0]}
                 </h3>
                 <p className="text-base text-[#475569] leading-relaxed">
-                  Your visibility review notes are ready for follow-up at{' '}
+                  We will follow up at{' '}
                   <span className="font-medium text-[#0D1117]">{email.trim()}</span>
                   {website.trim() ? (
                     <>
@@ -127,7 +144,7 @@ export function ContactSection({
                 )}
 
                 <p className="mt-4 text-sm text-[#64748B]">
-                  Prefer to jump straight into a reply? Simply respond to the message or email where you received this page.
+                  Prefer to talk now? Call (941) 545-9772.
                 </p>
 
                 <button
@@ -259,15 +276,32 @@ export function ContactSection({
                   />
                 </div>
 
+                <input
+                  type="text"
+                  name="company"
+                  value={company}
+                  onChange={(e) => setCompany(e.target.value)}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="hidden"
+                />
+
+                {sendError && (
+                  <p role="alert" className="text-sm text-red-700">
+                    Your request did not send. Call (941) 545-9772 or email rogerstorm@aibystorm.com.
+                  </p>
+                )}
+
                 <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <button
                     type="submit"
                     className="inline-flex items-center justify-center px-6 py-3 text-sm font-medium text-white bg-[#1D4ED8] hover:bg-[#1E40AF] active:scale-[0.99] rounded-md transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
                   >
-                    Request My Visibility Review
+                    {sending ? 'Sending…' : 'Request My Visibility Review'}
                   </button>
                   <span className="text-xs text-[#64748B]">
-                    Or simply reply to the text or email you got.
+                    Or call (941) 545-9772.
                   </span>
                 </div>
               </form>
