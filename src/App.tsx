@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import logo from './assets/images/AI bystorm logoin blue.png';
 import { ArrowDownRight, ArrowRight } from 'lucide-react';
 import { Header } from './components/Header';
 import { PillarsSection } from './components/PillarsSection';
@@ -81,7 +82,7 @@ export default function App() {
                 <ResilientImage
                   src={HERO_IMAGE}
                   alt="Translucent optical glass blocks refracting cobalt light across slate paper, symbolizing four connected search and AI visibility goals"
-                  fallbackLabel="Search & Signal Visual"
+                  fallbackLabel="AI by Storm Visual"
                   priority
                   className="absolute inset-0 h-full w-full object-cover"
                 />
@@ -153,7 +154,9 @@ export default function App() {
             href="#top"
             className="font-display text-base font-semibold text-[#0D1117] whitespace-nowrap"
           >
-            Search &amp; Signal
+            <span className="block h-14 w-[84px] overflow-hidden rounded-md bg-black">
+            <img src={logo} alt="AI by Storm" className="h-full w-full object-cover scale-[1.3]" />
+          </span>
           </a>
 
           <nav
@@ -175,7 +178,7 @@ export default function App() {
           </nav>
 
           <p className="text-xs text-[#64748B] whitespace-nowrap">
-            © 2026 Search &amp; Signal
+            © 2026 AI by Storm · (941) 545-9772
           </p>
         </div>
       </footer>
